@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Layout } from '../Layout';
 import { AkepUseCases } from '../components/akep/AkepUseCases';
+import { SFDashboardShowcase } from '../components/scholarflow/SFDashboardShowcase';
 import { AkepWaitlist } from '../components/akep/AkepWaitlist';
 import { AkepModal } from '../components/akep/AkepModal';
 
@@ -10,6 +11,7 @@ export function UseCasesPage() {
   return (
     <Layout onCta={() => setDemoOpen(true)}>
       <AkepUseCases />
+      <SFDashboardShowcase />
       <AkepWaitlist />
       <AkepModal
         isOpen={demoOpen}
