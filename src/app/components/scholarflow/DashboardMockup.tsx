@@ -1,9 +1,40 @@
+import { useEffect, useState } from 'react';
 import { NAVY, ORANGE, TINT, MUTED, INK } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
+
+const prefersReducedMotion = () =>
+  typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+// Animates 0 → 1 once after mount; returns 1 immediately when motion is reduced.
+function useProgress(duration = 1100, delay = 350) {
+  const [progress, setProgress] = useState(() => (prefersReducedMotion() ? 1 : 0));
+  useEffect(() => {
+    if (progress === 1) return;
+    let frame = 0;
+    let start = 0;
+    const timer = window.setTimeout(() => {
+      const step = (now: number) => {
+        if (!start) start = now;
+        const p = Math.min(1, (now - start) / duration);
+        setProgress(1 - Math.pow(1 - p, 3));
+        if (p < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }, delay);
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return progress;
+}
 
 // Pure-CSS/SVG dashboard mockup inside a browser frame — no image asset needed.
 export function DashboardMockup() {
   const { t, language } = useI18n();
+  const progress = useProgress();
+  const locale = language === 'fr' ? 'fr-FR' : 'en';
   const students = [
     { name: 'A. Bangura', stage: t('mock.proposal'), pct: 20, color: '#F59E0B' },
     { name: 'M. Okonkwo', stage: t('mock.collection'), pct: 55, color: '#3B82F6' },
@@ -42,12 +73,12 @@ export function DashboardMockup() {
         {/* Stat tiles */}
         <div className="grid grid-cols-3 gap-3 mb-5">
           {[
-            { label: t('mock.active'), value: '148' },
-            { label: t('mock.review'), value: '23' },
-            { label: t('mock.onTrack'), value: new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en', { style: 'percent' }).format(0.86) },
+            { label: t('mock.active'), value: String(Math.round(148 * progress)) },
+            { label: t('mock.review'), value: String(Math.round(23 * progress)) },
+            { label: t('mock.onTrack'), value: new Intl.NumberFormat(locale, { style: 'percent' }).format(Math.round(86 * progress) / 100) },
           ].map((s) => (
             <div key={s.label} className="rounded-lg p-3" style={{ background: TINT }}>
-              <div className="font-bold" style={{ color: NAVY, fontSize: 22 }}>{s.value}</div>
+              <div className="font-bold tabular-nums" style={{ color: NAVY, fontSize: 22 }}>{s.value}</div>
               <div className="text-xs" style={{ color: MUTED }}>{s.label}</div>
             </div>
           ))}
@@ -59,7 +90,7 @@ export function DashboardMockup() {
             <div key={st.name} className="flex items-center gap-3">
               <div className="w-24 text-xs font-medium truncate" style={{ color: INK }}>{st.name}</div>
               <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: '#EEF2F7' }}>
-                <div className="h-full rounded-full" style={{ width: `${st.pct}%`, background: st.color }} />
+                <div className="h-full rounded-full" style={{ width: `${st.pct * progress}%`, background: st.color }} />
               </div>
               <div className="w-24 text-xs" style={{ color: MUTED }}>{st.stage}</div>
             </div>
