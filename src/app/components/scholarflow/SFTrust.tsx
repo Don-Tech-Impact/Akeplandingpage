@@ -33,8 +33,8 @@ export function SFTrust() {
     <section className="py-24 px-6" style={{ background: '#FFFFFF' }}>
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <Eyebrow>{t('trust.eyebrow')}</Eyebrow>
-          <SectionHeading>{t('trust.heading')}</SectionHeading>
+          <Eyebrow>{t('trust.credEyebrow')}</Eyebrow>
+          <SectionHeading>{t('trust.credHeading')}</SectionHeading>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

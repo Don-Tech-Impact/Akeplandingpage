@@ -21,7 +21,7 @@ export function DashboardMockup() {
         <span className="w-3 h-3 rounded-full" style={{ background: '#FBBF24' }} />
         <span className="w-3 h-3 rounded-full" style={{ background: '#34D399' }} />
         <div className="ml-3 flex-1 rounded-md px-3 py-1 text-xs" style={{ background: '#FFFFFF', color: MUTED, border: '1px solid #E2E8F0' }}>
-          app.scholarflow.io/dashboard
+          app.akepapp.com/dashboard
         </div>
       </div>
 

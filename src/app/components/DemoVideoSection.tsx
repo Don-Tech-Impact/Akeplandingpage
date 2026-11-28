@@ -33,7 +33,7 @@ function ThumbnailMockUI() {
           <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
           <div className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
           <div className="ml-3 flex-1 h-5 rounded-md bg-white/5 border border-white/10 flex items-center px-3">
-            <span className="text-white/30 text-xs">akep.app/dashboard</span>
+            <span className="text-white/30 text-xs">app.akepapp.com/dashboard</span>
           </div>
         </div>
         {/* Mock stat cards */}
@@ -41,7 +41,7 @@ function ThumbnailMockUI() {
           {[
             { label: 'Active Students', value: '1,284' },
             { label: 'Topics Submitted', value: '847' },
-            { label: 'AI Screened', value: '831' },
+            { label: 'Topics Compared', value: '831' },
           ].map((s, i) => (
             <div
               key={s.label}

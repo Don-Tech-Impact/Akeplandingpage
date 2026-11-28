@@ -65,7 +65,7 @@ export function AnimatedDemo({ activeIndex, onSelect }: AnimatedDemoProps) {
           <div className="w-2 h-2 rounded-full bg-red-500/80" />
           <div className="w-2 h-2 rounded-full bg-yellow-500/80" />
           <div className="w-2 h-2 rounded-full bg-green-500/80" />
-          <span className="ml-2">akep.app/demo</span>
+          <span className="ml-2">app.akepapp.com</span>
         </div>
         <div className="text-xs text-white/50">{t('video.illustration')}</div>
       </div>

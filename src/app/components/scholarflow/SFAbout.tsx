@@ -3,41 +3,11 @@ import { Eyebrow, SectionHeading, cardBorder } from './SFUI';
 import { Reveal } from './Reveal';
 import { NAVY, ORANGE, MUTED, INK } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
-
-type Member = {
-  name: string;
-  role: string;
-  photo: string;
-  bio: string;
-  linkedin: string;
-  email: string;
-};
-
-const team: Member[] = [
-  {
-    name: 'Abdulai Tamba Lebbie',
-    role: 'Founder & DevSecOps Engineer',
-    photo: '/team/abdulai-tamba-lebbie.jpg',
-    bio: 'MSc in AI & Cybersecurity (University of Udine, Italy & University of Klagenfurt, Austria). Published at ECCS 2026, Vienna. Leads platform infrastructure and engineering.',
-    linkedin: 'https://www.linkedin.com/in/abdulai-tamba-lebbie-9556919b/',
-    email: 'atlebbie@gmail.com',
-  },
-  {
-    name: 'Akinola Lanre',
-    role: 'Co-founder & AI Engineer',
-    photo: '/team/akinola-lanre-olusegun.jpeg',
-    bio: 'Leads the AI and machine-learning systems behind ScholarFlow — from semantic search and retrieval to the models that make years of research instantly discoverable.',
-    linkedin: 'https://www.linkedin.com/in/akinola-lanre-olusegun-409784102/',
-    email: 'akinolalanre75@gmail.com',
-  },
-];
+import { TEAM } from './team';
 
 export function SFAbout() {
   const { t } = useI18n();
-  const localizedTeam = [
-    { ...team[0], role: t('about.founderRole'), bio: t('about.founderBio') },
-    { ...team[1], role: t('about.cofounderRole'), bio: t('about.cofounderBio') },
-  ];
+  const localizedTeam = TEAM.map((m) => ({ ...m, role: t(m.roleKey), bio: t(m.bioKey) }));
   return (
     <section id="about" className="py-24 px-6" style={{ background: '#FFFFFF' }}>
       <div className="max-w-6xl mx-auto">

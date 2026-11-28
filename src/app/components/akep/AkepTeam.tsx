@@ -1,53 +1,10 @@
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { SectionEyebrow } from './AkepUI';
-import { Linkedin, Twitter, Github } from 'lucide-react';
+import { Linkedin, Mail } from 'lucide-react';
 import { useI18n } from '../../../i18n/I18nProvider';
+import { TEAM, type TeamMember } from '../scholarflow/team';
 
-interface Member {
-  name: string;
-  role: string;
-  bio: string;
-  photo: string;
-  linkedin?: string;
-  twitter?: string;
-  github?: string;
-}
-
-const team: Member[] = [
-  {
-    name: 'Abdulai Tamba Lebbie',
-    role: 'CEO & Founder',
-    bio: 'Visionary leader at the intersection of AI and African higher education. Building AKEP to transform how research institutions manage knowledge, compliance, and academic workflows across the continent.',
-    photo: '/team/abdulai-tamba-lebbie.jpg',
-    linkedin: 'https://www.linkedin.com/in/abdulai-tamba-lebbie',
-    twitter: 'https://x.com/abdulaitamba',
-    github: 'https://github.com/abdulaitamba',
-  },
-  {
-    name: 'Lanre Olusegun Akinola',
-    role: 'AI Engineer',
-    bio: "Designs and deploys the machine learning models that power AKEP's semantic analysis — from entity extraction to intelligent document classification. Focused on AI that understands the nuance of academic language and institutional context.",
-    photo: '/team/akinola-lanre-olusegun.jpeg',
-    linkedin: 'https://www.linkedin.com/in/lanre-akinola',
-    github: 'https://github.com/lanre-akinola',
-  },
-  {
-    name: 'Foday Mansaray',
-    role: 'Front-End Engineer',
-    bio: 'Crafts the interfaces that make complex research workflows feel intuitive. Bridges design and engineering to ensure every researcher, administrator, and compliance officer gets a clear, responsive experience.',
-    photo: '/team/foday-mansaray.jpeg',
-    linkedin: 'https://www.linkedin.com/in/foday-mansaray',
-    github: 'https://github.com/foday-mansaray',
-  },
-  {
-    name: 'Richard Ekow Sackey',
-    role: 'Backend Engineer',
-    bio: 'Architects the APIs, data pipelines, and infrastructure that keep AKEP reliable at scale. Ensures that every record stored and every workflow triggered performs exactly as expected — under any load.',
-    photo: '/team/richard-ekow-sackey.jpeg',
-    linkedin: 'https://www.linkedin.com/in/richard-ekow-sackey',
-    github: 'https://github.com/richard-ekow-sackey',
-  },
-];
+type Member = TeamMember & { role: string; bio: string };
 
 function TeamCard({ member }: { member: Member }) {
   const { t } = useI18n();
@@ -93,65 +50,34 @@ function TeamCard({ member }: { member: Member }) {
         {member.bio}
       </p>
 
-      {/* Social links */}
-      {(member.linkedin || member.twitter || member.github) && (
-        <div className="mt-5 pt-4 w-full flex items-center justify-center gap-1" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-          {member.linkedin && (
-            <a
-              href={member.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t('about.linkedin', { name: member.name })}
-              className="flex items-center justify-center w-9 h-9 rounded-xl transition-all hover:scale-110"
-              style={{ color: 'rgba(255,255,255,0.75)', background: 'rgba(255,255,255,0.06)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = '#FFFFFF')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.75)')}
-            >
-              <Linkedin size={15} />
-            </a>
-          )}
-          {member.github && (
-            <a
-              href={member.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t('team.github', { name: member.name })}
-              className="flex items-center justify-center w-9 h-9 rounded-xl transition-all hover:scale-110"
-              style={{ color: 'rgba(255,255,255,0.75)', background: 'rgba(255,255,255,0.06)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = '#FFFFFF')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.75)')}
-            >
-              <Github size={15} />
-            </a>
-          )}
-          {member.twitter && (
-            <a
-              href={member.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t('team.twitter', { name: member.name })}
-              className="flex items-center justify-center w-9 h-9 rounded-xl transition-all hover:scale-110"
-              style={{ color: 'rgba(255,255,255,0.75)', background: 'rgba(255,255,255,0.06)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = '#FFFFFF')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.75)')}
-            >
-              <Twitter size={15} />
-            </a>
-          )}
-        </div>
-      )}
+      <div className="mt-5 pt-4 w-full flex flex-wrap items-center justify-center gap-2" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+        <a
+          href={member.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t('about.linkedin', { name: member.name })}
+          className="sf-focus flex items-center justify-center w-10 h-10 rounded-xl text-white/75 transition-colors hover:text-white hover:bg-white/10"
+          style={{ background: 'rgba(255,255,255,0.06)' }}
+        >
+          <Linkedin size={16} />
+        </a>
+        <a
+          href={`mailto:${member.email}`}
+          aria-label={t('about.email', { name: member.name })}
+          className="sf-focus inline-flex items-center gap-2 h-10 px-3 rounded-xl text-sm text-white/80 transition-colors hover:text-white hover:bg-white/10"
+          style={{ background: 'rgba(255,255,255,0.06)' }}
+        >
+          <Mail size={15} style={{ color: '#F4B26A' }} aria-hidden="true" />
+          <span className="break-all">{member.email}</span>
+        </a>
+      </div>
     </div>
   );
 }
 
 export function AkepTeam() {
   const { t } = useI18n();
-  const localizedTeam = [
-    { ...team[0], role: t('team.role1'), bio: t('team.bio1') },
-    { ...team[1], role: t('team.role2'), bio: t('team.bio2') },
-    { ...team[2], role: t('team.role3'), bio: t('team.bio3') },
-    { ...team[3], role: t('team.role4'), bio: t('team.bio4') },
-  ];
+  const localizedTeam: Member[] = TEAM.map((m) => ({ ...m, role: t(m.roleKey), bio: t(m.bioKey) }));
   return (
     <section
       id="team"
@@ -176,8 +102,8 @@ export function AkepTeam() {
           </p>
         </div>
 
-        {/* Mobile: 1 col · Tablet: 2 col · Desktop: 4 col */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+        {/* Mobile: 1 col · Tablet and up: 2 col */}
+        <div className="mx-auto grid max-w-4xl grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
           {localizedTeam.map((m) => (
             <TeamCard key={m.name} member={m} />
           ))}
