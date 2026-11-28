@@ -1,4 +1,5 @@
-import { Check, FileText, Sparkles, Users, BarChart3 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, FileText, Sparkles, Users, BarChart3, BookOpen, Languages, FileType } from 'lucide-react';
 import { INK, MUTED, PURPLE, BORDER, PURPLE_SOFT, SectionEyebrow } from './AkepUI';
 import { NAVY } from '../scholarflow/theme';
 import { useI18n } from '../../../i18n/I18nProvider';
@@ -8,7 +9,8 @@ interface Spot {
   title: string;
   body: string;
   bullets: string[];
-  mock: 'submission' | 'duplicate' | 'supervisor' | 'reporting';
+  id: string;
+  mock: 'submission' | 'duplicate' | 'supervisor' | 'reporting' | 'guidelines' | 'language';
 }
 
 const spots: Spot[] = [
@@ -23,6 +25,7 @@ const spots: Spot[] = [
       'Versioned uploads with audit trail',
       'Status tracking visible to student, supervisor, and dean',
     ],
+    id: 'submissions',
     mock: 'submission',
   },
   {
@@ -35,6 +38,7 @@ const spots: Spot[] = [
       'Support academic review of potential topic overlap',
       'Keep academic decisions with authorized staff',
     ],
+    id: 'topic-review',
     mock: 'duplicate',
   },
   {
@@ -48,6 +52,7 @@ const spots: Spot[] = [
       'Auto-notifications and acceptance tracking',
       'Manual override with full reasoning logged',
     ],
+    id: 'supervision',
     mock: 'supervisor',
   },
   {
@@ -61,8 +66,11 @@ const spots: Spot[] = [
       'Faculty, supervisor, and program-level dashboards',
       'Historical comparisons across terms',
     ],
+    id: 'reporting',
     mock: 'reporting',
   },
+  { eyebrow: '', title: '', body: '', bullets: [], id: 'guidelines', mock: 'guidelines' },
+  { eyebrow: '', title: '', body: '', bullets: [], id: 'languages', mock: 'language' },
 ];
 
 function MockSubmission() {
@@ -234,10 +242,63 @@ function MockReporting() {
   );
 }
 
+function MockGuidelines() {
+  const { t } = useI18n();
+  const docs = t('spot.docs').split('|');
+  const formats = ['PDF', 'DOCX', 'DOCX'];
+  return (
+    <div className="rounded-xl p-5" style={{ background: 'white', border: `1px solid ${BORDER}` }}>
+      <div className="flex items-center gap-2 text-sm" style={{ color: MUTED }}>
+        <BookOpen size={14} style={{ color: PURPLE }} /> {t('spot.docsTitle')}
+      </div>
+      <div className="mt-4 space-y-2">
+        {docs.map((doc, i) => (
+          <div key={doc} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm" style={{ background: '#F7F9FC' }}>
+            <FileType size={16} style={{ color: formats[i] === 'PDF' ? '#B42318' : '#1D4ED8' }} />
+            <span className="flex-1" style={{ color: INK }}>{doc}</span>
+            <span className="rounded px-2 py-0.5 text-xs font-semibold" style={{ background: '#EEF4FB', color: NAVY }}>{formats[i]}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 text-xs" style={{ color: MUTED }}>{t('spot.audience')}</div>
+    </div>
+  );
+}
+
+function MockLanguage() {
+  const { t } = useI18n();
+  const [english, french] = t('spot.langNames').split('|');
+  const Row = ({ label, active }: { label: string; active: 'en' | 'fr' }) => (
+    <div className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm" style={{ background: '#F7F9FC' }}>
+      <span style={{ color: INK }}>{label}</span>
+      <span className="flex rounded-md p-0.5 text-xs font-semibold" style={{ background: '#EEF4FB' }}>
+        {(['en', 'fr'] as const).map((code) => (
+          <span key={code} className="rounded px-2.5 py-1" style={code === active ? { background: NAVY, color: 'white' } : { color: NAVY }}>
+            {code === 'en' ? english : french}
+          </span>
+        ))}
+      </span>
+    </div>
+  );
+  return (
+    <div className="rounded-xl p-5" style={{ background: 'white', border: `1px solid ${BORDER}` }}>
+      <div className="flex items-center gap-2 text-sm" style={{ color: MUTED }}>
+        <Languages size={14} style={{ color: PURPLE }} /> {t('spot.langTitle')}
+      </div>
+      <div className="mt-4 space-y-2">
+        <Row label={t('spot.langUser')} active="fr" />
+        <Row label={t('spot.langDefault')} active="en" />
+      </div>
+    </div>
+  );
+}
+
 function Mock({ kind }: { kind: Spot['mock'] }) {
   if (kind === 'submission') return <MockSubmission />;
   if (kind === 'duplicate') return <MockDuplicate />;
   if (kind === 'supervisor') return <MockSupervisor />;
+  if (kind === 'guidelines') return <MockGuidelines />;
+  if (kind === 'language') return <MockLanguage />;
   return <MockReporting />;
 }
 
@@ -248,65 +309,112 @@ export function AkepSpotlight() {
     { text: t('spot.topic'), bullets: t('spot.topicBullets') },
     { text: t('spot.supervisor'), bullets: t('spot.supervisorBullets') },
     { text: t('spot.reporting'), bullets: t('spot.reportingBullets') },
+    { text: t('spot.guidelines'), bullets: t('spot.guidelinesBullets') },
+    { text: t('spot.language'), bullets: t('spot.languageBullets') },
   ];
   const localizedSpots = spots.map((spot, index) => {
     const [eyebrow, title, body] = translations[index].text.split('|');
     return { ...spot, eyebrow, title, body, bullets: translations[index].bullets.split('|') };
   });
+  const [active, setActive] = useState(spots[0].id);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    spots.forEach((spot) => {
+      const el = document.getElementById(spot.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const navLink = (s: (typeof localizedSpots)[number], compact = false) => {
+    const current = active === s.id;
+    return (
+      <a
+        key={s.id}
+        href={`#${s.id}`}
+        aria-current={current ? 'true' : undefined}
+        className={`sf-focus block whitespace-nowrap rounded-lg text-sm font-medium transition-colors ${compact ? 'px-3 py-1.5' : 'px-3 py-2'}`}
+        style={current ? { background: compact ? NAVY : '#EEF4FB', color: compact ? 'white' : NAVY } : { color: MUTED }}
+      >
+        {s.eyebrow}
+      </a>
+    );
+  };
+
   return (
-    <section className="py-24 px-6" style={{ background: '#F7F9FC' }}>
+    <section className="pt-24 pb-16 px-6" style={{ background: '#F7F9FC' }}>
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 max-w-2xl mx-auto">
+        <div className="text-center mb-12 max-w-2xl mx-auto">
           <SectionEyebrow>{t('spot.eyebrow')}</SectionEyebrow>
           <h1 className="mt-4 sf-page-title" style={{ color: NAVY }}>
             {t('spot.heading')}
           </h1>
         </div>
 
-        <div className="space-y-20">
-          {localizedSpots.map((s, i) => {
-            const flip = i % 2 === 1;
-            return (
-              <div
-                key={s.title}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center"
-              >
-                <div className={flip ? 'lg:order-2' : ''}>
-                  <SectionEyebrow>{s.eyebrow}</SectionEyebrow>
-                  <h2 className="mt-3 sf-feature-title" style={{ color: NAVY }}>
-                    {s.title}
-                  </h2>
-                  <p className="mt-3 sf-lead" style={{ color: MUTED }}>
-                    {s.body}
-                  </p>
-                  <ul className="mt-6 space-y-2">
-                    {s.bullets.map((b) => (
-                      <li
-                        key={b}
-                        className="flex items-start gap-2 text-sm"
-                        style={{ color: INK }}
-                      >
-                        <Check size={16} style={{ color: PURPLE }} className="mt-0.5 shrink-0" />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className={flip ? 'lg:order-1' : ''}>
-                  <div
-                    className="rounded-2xl p-3"
-                    style={{
-                      background: 'white',
-                      border: `1px solid ${BORDER}`,
-                      boxShadow: '0 30px 60px -30px rgba(15,34,54,0.35)',
-                    }}
-                  >
-                    <Mock kind={s.mock} />
+        <nav
+          aria-label={t('spot.navLabel')}
+          className="lg:hidden sticky top-[72px] z-30 -mx-6 mb-10 overflow-x-auto px-6 py-3"
+          style={{ background: 'rgba(247,249,252,0.95)', backdropFilter: 'blur(8px)', borderBottom: `1px solid ${BORDER}` }}
+        >
+          <div className="flex gap-1.5">{localizedSpots.map((s) => navLink(s, true))}</div>
+        </nav>
+
+        <div className="lg:grid lg:grid-cols-[200px_1fr] lg:gap-12">
+          <nav aria-label={t('spot.navLabel')} className="hidden lg:block">
+            <div className="sticky top-28">
+              <p className="mb-3 px-3 text-xs font-bold uppercase" style={{ color: '#B45309', letterSpacing: '0.12em' }}>
+                {t('spot.navLabel')}
+              </p>
+              <div className="space-y-1 border-l pl-2" style={{ borderColor: BORDER }}>{localizedSpots.map((s) => navLink(s))}</div>
+            </div>
+          </nav>
+
+          <div className="space-y-20">
+            {localizedSpots.map((s, i) => {
+              const flip = i % 2 === 1;
+              return (
+                <div
+                  key={s.id}
+                  id={s.id}
+                  className="scroll-mt-36 grid grid-cols-1 xl:grid-cols-2 gap-8 xl:gap-10 items-center"
+                >
+                  <div className={flip ? 'xl:order-2' : ''}>
+                    <SectionEyebrow>{s.eyebrow}</SectionEyebrow>
+                    <h2 className="mt-3 sf-feature-title" style={{ color: NAVY }}>
+                      {s.title}
+                    </h2>
+                    <p className="mt-3 sf-lead" style={{ color: MUTED }}>
+                      {s.body}
+                    </p>
+                    <ul className="mt-6 space-y-2">
+                      {s.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2 text-sm" style={{ color: INK }}>
+                          <Check size={16} style={{ color: PURPLE }} className="mt-0.5 shrink-0" />
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className={flip ? 'xl:order-1' : ''}>
+                    <div
+                      className="rounded-2xl p-3"
+                      style={{
+                        background: 'white',
+                        border: `1px solid ${BORDER}`,
+                        boxShadow: '0 30px 60px -30px rgba(15,34,54,0.35)',
+                      }}
+                    >
+                      <Mock kind={s.mock} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
