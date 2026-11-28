@@ -1,5 +1,5 @@
 import { ReactNode, useId } from 'react';
-import { NAVY, NAVY_DEEP, ORANGE, ON_ORANGE, ORANGE_DARK, INK, MUTED, BORDER, FONT_HEAD } from './theme';
+import { NAVY, NAVY_DEEP, ORANGE, ON_ORANGE, ORANGE_TEXT, ORANGE_DARK, INK, MUTED, BORDER, FONT_HEAD } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
 
 /**
@@ -96,7 +96,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <span
       className="inline-block text-xs font-bold uppercase mb-4"
-      style={{ color: ORANGE, letterSpacing: '0.14em' }}
+      style={{ color: ORANGE_TEXT, letterSpacing: '0.14em' }}
     >
       {children}
     </span>

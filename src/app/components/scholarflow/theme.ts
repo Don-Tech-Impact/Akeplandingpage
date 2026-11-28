@@ -3,6 +3,7 @@ export const NAVY = '#1A3C5E';        // primary, dominant
 export const NAVY_DEEP = '#122C46';   // darker navy for depth
 export const ORANGE = '#E8892B';      // accent, CTAs, highlights
 export const ORANGE_DARK = '#CF7415';
+export const ORANGE_TEXT = '#B45309';  // orange for small text on light backgrounds (5:1)
 export const ON_ORANGE = '#122C46';     // text on orange fills (5.5:1, WCAG AA)
 export const WHITE = '#FFFFFF';
 export const TINT = '#EEF4FB';        // light blue section backgrounds

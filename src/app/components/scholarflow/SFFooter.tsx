@@ -20,11 +20,11 @@ export function SFFooter() {
       <div className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12">
         <div>
           <SFLogo light />
-          <h3 className="mt-6 font-bold" style={{ fontSize: 22 }}>{t('footer.contact')}</h3>
+          <h2 className="mt-6 font-bold" style={{ fontSize: 22 }}>{t('footer.contact')}</h2>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="sf-focus mt-3 inline-flex items-center gap-2 py-1 text-lg font-semibold rounded"
-            style={{ color: ORANGE }}
+            style={{ color: '#F4B26A' }}
           >
             <Mail size={18} /> {CONTACT_EMAIL}
           </a>
@@ -34,7 +34,7 @@ export function SFFooter() {
         </div>
 
         <div className="md:text-right">
-          <div className="text-xs font-bold uppercase mb-4" style={{ color: 'rgba(255,255,255,0.5)', letterSpacing: '0.12em' }}>
+          <div className="text-xs font-bold uppercase mb-4" style={{ color: 'rgba(255,255,255,0.7)', letterSpacing: '0.12em' }}>
             {t('footer.links')}
           </div>
           <ul className="space-y-1">

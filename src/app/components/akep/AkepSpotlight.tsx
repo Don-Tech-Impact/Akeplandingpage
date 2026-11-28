@@ -94,7 +94,7 @@ function MockSubmission() {
               className="text-xs px-2 py-0.5 rounded"
               style={
                 r.tone === 'ok'
-                  ? { background: '#E6F7EE', color: '#0F8245' }
+                  ? { background: '#E6F7EE', color: '#0B6B3A' }
                   : r.tone === 'warn'
                   ? { background: '#FFF1E0', color: '#B45309' }
                   : r.tone === 'review'

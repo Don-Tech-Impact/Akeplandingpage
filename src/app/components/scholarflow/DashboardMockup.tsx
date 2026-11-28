@@ -29,7 +29,7 @@ export function DashboardMockup() {
       <div className="p-5 text-left" style={{ background: '#FFFFFF' }}>
         <div className="flex flex-wrap gap-2 items-center justify-between mb-4">
           <div>
-            <div className="text-xs font-semibold uppercase" style={{ color: ORANGE, letterSpacing: '0.1em' }}>
+            <div className="text-xs font-semibold uppercase" style={{ color: '#B45309', letterSpacing: '0.1em' }}>
               {t('mock.office')}
             </div>
             <div className="font-bold" style={{ color: NAVY, fontSize: 18 }}>{t('mock.overview')}</div>
