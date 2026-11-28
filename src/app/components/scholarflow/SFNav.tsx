@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useLocation } from 'react-router';
+import { Menu, X, ChevronDown, LayoutGrid, PanelsTopLeft, Workflow, Users, Building2, LogIn } from 'lucide-react';
 import { SFLogo } from './SFUI';
 import { NAVY, ORANGE, ON_ORANGE } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
@@ -17,8 +18,28 @@ const SECTIONS: { label: MessageKey; id: string; page?: string }[] = [
   { label: 'nav.contact', id: 'contact' },
 ];
 
+const PRODUCT: { label: MessageKey; desc: MessageKey; page?: string; id?: string; Icon: typeof LayoutGrid }[] = [
+  { label: 'nav.features', desc: 'nav.featuresDesc', page: '/features', Icon: LayoutGrid },
+  { label: 'nav.dashboards', desc: 'nav.dashboardsDesc', id: 'dashboards', Icon: PanelsTopLeft },
+  { label: 'nav.how', desc: 'nav.howDesc', page: '/how-it-works', Icon: Workflow },
+  { label: 'nav.useCases', desc: 'nav.useCasesDesc', page: '/use-cases', Icon: Users },
+  { label: 'nav.universities', desc: 'nav.universitiesDesc', page: '/universities', Icon: Building2 },
+];
+
+const PRIMARY: { label: MessageKey; page: string; id?: string }[] = [
+  { label: 'nav.security', page: '/security' },
+  { label: 'nav.pricing', page: '/pricing' },
+  { label: 'nav.about', page: '/about', id: 'about' },
+];
+
+const SIGN_IN_URL = 'https://dash.akepapp.com';
+
 export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () => void }) {
   const [scrolled, setScrolled] = useState(!isHome);
+  const [productOpen, setProductOpen] = useState(false);
+  const productRef = useRef<HTMLDivElement>(null);
+  const productButtonRef = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
   const [active, setActive] = useState('');
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -45,6 +66,30 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!productOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !productRef.current?.contains(event.target)) setProductOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setProductOpen(false);
+        productButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [productOpen]);
+
+  useEffect(() => {
+    setProductOpen(false);
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isHome) {
@@ -77,6 +122,9 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
 
   const solid = scrolled;
   const linkHref = (id: string) => (isHome ? `#${id}` : `${localizePath('/')}#${id}`);
+  const isCurrent = (page?: string, id?: string) =>
+    (page !== undefined && pathname.replace(/\/$/, '') === localizePath(page)) || (isHome && id !== undefined && active === id);
+  const productCurrent = PRODUCT.some((p) => isCurrent(p.page, p.id));
 
   return (
     <nav
@@ -91,40 +139,93 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
           <SFLogo light />
         </a>
 
-        <div className="hidden 2xl:flex items-center gap-3">
-          {SECTIONS.map((s) => (
-            <a
-              key={s.id}
-              href={s.page ? localizePath(s.page) : linkHref(s.id)}
-              className="text-sm font-medium transition-colors whitespace-nowrap"
-              style={{
-                color: active === s.id ? ORANGE : 'rgba(255,255,255,0.8)',
-              }}
+        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <div ref={productRef} className="relative">
+            <button
+              ref={productButtonRef}
+              type="button"
+              onClick={() => setProductOpen((previous) => !previous)}
+              aria-expanded={productOpen}
+              aria-controls="product-menu"
+              className="sf-focus inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10"
+              style={{ color: productCurrent || productOpen ? ORANGE : 'rgba(255,255,255,0.85)' }}
             >
-              {t(s.label)}
-            </a>
-          ))}
+              {t('nav.product')}
+              <ChevronDown size={15} aria-hidden="true" className="transition-transform" style={{ transform: productOpen ? 'rotate(180deg)' : 'none' }} />
+            </button>
+            {productOpen && (
+              <div
+                id="product-menu"
+                className="sf-fade-in absolute left-0 top-full mt-2 w-[540px] rounded-2xl bg-white p-3"
+                style={{ boxShadow: '0 24px 60px -20px rgba(15,34,54,0.45)', border: '1px solid #E3EAF2' }}
+              >
+                <ul className="grid grid-cols-2 gap-1">
+                  {PRODUCT.map(({ label, desc, page, id, Icon }) => (
+                    <li key={label}>
+                      <a
+                        href={page ? localizePath(page) : linkHref(id!)}
+                        onClick={() => setProductOpen(false)}
+                        aria-current={isCurrent(page, id) ? 'page' : undefined}
+                        className="sf-focus group flex gap-3 rounded-xl p-3 transition-colors hover:bg-[#F2F6FA]"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ background: '#EEF4FB' }}>
+                          <Icon size={18} aria-hidden="true" style={{ color: NAVY }} />
+                        </span>
+                        <span>
+                          <span className="block text-sm font-semibold" style={{ color: NAVY }}>{t(label)}</span>
+                          <span className="mt-0.5 block text-xs leading-snug" style={{ color: '#4B5563' }}>{t(desc)}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-2 border-t pt-2 xl:hidden" style={{ borderColor: '#E3EAF2' }}>
+                  <a
+                    href={SIGN_IN_URL}
+                    className="sf-focus flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-[#F2F6FA]"
+                    style={{ color: '#4B5563' }}
+                  >
+                    <LogIn size={16} aria-hidden="true" style={{ color: NAVY }} />
+                    {t('nav.signInDesc')}
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+          {PRIMARY.map((item) => {
+            const current = isCurrent(item.page, item.id);
+            return (
+              <a
+                key={item.page}
+                href={localizePath(item.page)}
+                aria-current={current ? 'page' : undefined}
+                className="sf-focus rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-white/10"
+                style={{ color: current ? ORANGE : 'rgba(255,255,255,0.85)' }}
+              >
+                {t(item.label)}
+              </a>
+            );
+          })}
         </div>
 
-        <div className="hidden 2xl:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <LanguageSwitch />
           <a
-            href="https://dash.akepapp.com"
-            className="text-sm font-medium transition-colors whitespace-nowrap"
-            style={{ color: 'rgba(255,255,255,0.7)' }}
+            href={SIGN_IN_URL}
+            className="sf-focus hidden xl:inline rounded-md px-2 py-2 text-sm font-medium transition-colors whitespace-nowrap text-white/75 hover:text-white"
           >
             {t('nav.signIn')}
           </a>
           <button
             onClick={onDemo}
-            className="px-4 py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 whitespace-nowrap"
+            className="sf-btn sf-focus px-4 py-2.5 rounded-lg text-sm font-semibold hover:opacity-95 whitespace-nowrap"
             style={{ background: ORANGE, color: ON_ORANGE, boxShadow: '0 4px 14px rgba(232,137,43,0.4)' }}
           >
             {t('nav.demo')}
           </button>
         </div>
 
-        <div className="flex 2xl:hidden items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex lg:hidden items-center gap-2 sm:gap-3 shrink-0">
           <LanguageSwitch />
           <button
             onClick={onDemo}
@@ -152,7 +253,7 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
         <div
           ref={menuRef}
           id="mobile-menu"
-          className="2xl:hidden absolute top-[72px] right-4 sm:right-6 w-[calc(100vw-2rem)] max-w-xs rounded-xl p-4 flex flex-col gap-1 max-h-[calc(100dvh-88px)] overflow-y-auto"
+          className="lg:hidden absolute top-[72px] right-4 sm:right-6 w-[calc(100vw-2rem)] max-w-xs rounded-xl p-4 flex flex-col gap-1 max-h-[calc(100dvh-88px)] overflow-y-auto"
           style={{ background: NAVY, boxShadow: '0 12px 30px rgba(0,0,0,0.25)' }}
         >
           <button onClick={() => { setOpen(false); onDemo(); }} className="sm:hidden py-2.5 text-left text-sm font-semibold" style={{ color: ORANGE }}>
