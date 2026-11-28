@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router';
 import { ArrowLeft, ExternalLink, GraduationCap, MapPin, Quote } from 'lucide-react';
 import { Layout } from '../Layout';
 import { UniversityLogo } from '../components/universities/UniversityCard';
-import { NAVY, ORANGE, MUTED, BORDER } from '../components/scholarflow/theme';
+import { NAVY, ORANGE, ON_ORANGE, MUTED, BORDER } from '../components/scholarflow/theme';
 import { fetchUniversity, placeOf, type PublicUniversity } from '../lib/universities';
 import { useI18n } from '../../i18n/I18nProvider';
 import type { MessageKey } from '../../i18n/en';
@@ -105,8 +105,8 @@ export function UniversityPage() {
                   href={u.website_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-10 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
-                  style={{ background: ORANGE }}
+                  className="mt-10 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+                  style={{ background: ORANGE, color: ON_ORANGE }}
                 >
                   {t('universities.website')} <ExternalLink size={14} />
                 </a>

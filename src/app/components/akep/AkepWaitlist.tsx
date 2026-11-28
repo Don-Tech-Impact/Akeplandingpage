@@ -36,7 +36,7 @@ export function AkepWaitlist() {
             type="button"
             onClick={openPilot}
             className="sf-btn px-6 py-3 rounded-lg inline-flex items-center justify-center gap-2 font-semibold hover:opacity-95"
-            style={{ background: '#E8892B', color: 'white', boxShadow: '0 8px 22px rgba(232,137,43,0.3)' }}
+            style={{ background: '#E8892B', color: '#122C46', boxShadow: '0 8px 22px rgba(232,137,43,0.3)' }}
           >
             {t('waitlist.submit')} <ArrowRight size={16} />
           </button>

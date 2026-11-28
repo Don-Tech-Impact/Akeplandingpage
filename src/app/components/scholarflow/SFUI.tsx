@@ -1,5 +1,5 @@
 import { ReactNode, useId } from 'react';
-import { NAVY, NAVY_DEEP, ORANGE, ORANGE_DARK, INK, MUTED, BORDER, FONT_HEAD } from './theme';
+import { NAVY, NAVY_DEEP, ORANGE, ON_ORANGE, ORANGE_DARK, INK, MUTED, BORDER, FONT_HEAD } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
 
 /**
@@ -136,7 +136,7 @@ export function PrimaryCTA({
   }`;
   const style = {
     background: ORANGE,
-    color: '#FFFFFF',
+    color: ON_ORANGE,
     boxShadow: '0 8px 22px rgba(232,137,43,0.35)',
     transform: 'scale(1)',
   } as const;

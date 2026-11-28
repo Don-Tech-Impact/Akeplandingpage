@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { SFLogo } from './SFUI';
-import { NAVY, ORANGE } from './theme';
+import { NAVY, ORANGE, ON_ORANGE } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
 import { LanguageSwitch } from '../../../i18n/LanguageSwitch';
 import type { MessageKey } from '../../../i18n/en';
@@ -118,7 +118,7 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
           <button
             onClick={onDemo}
             className="px-4 py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 whitespace-nowrap"
-            style={{ background: ORANGE, color: '#FFFFFF', boxShadow: '0 4px 14px rgba(232,137,43,0.4)' }}
+            style={{ background: ORANGE, color: ON_ORANGE, boxShadow: '0 4px 14px rgba(232,137,43,0.4)' }}
           >
             {t('nav.demo')}
           </button>
@@ -129,7 +129,7 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
           <button
             onClick={onDemo}
             className="hidden sm:block px-4 py-2 rounded-lg text-xs font-semibold"
-            style={{ background: ORANGE, color: '#FFFFFF' }}
+            style={{ background: ORANGE, color: ON_ORANGE }}
           >
             {t('nav.demo')}
           </button>

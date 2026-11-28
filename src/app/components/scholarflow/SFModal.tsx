@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { submitContact, submitWaitlist } from '../../lib/api';
-import { NAVY, ORANGE, INK, MUTED, BORDER } from './theme';
+import { NAVY, ORANGE, ON_ORANGE, INK, MUTED, BORDER } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
 import type { MessageKey } from '../../../i18n/en';
 
@@ -172,7 +172,7 @@ export function SFModal({ isOpen, onClose, mode }: SFModalProps) {
               <p className="text-xs" style={{ color: MUTED }}>{t('modal.privacy')}</p>
               <button type="submit" disabled={isSubmitting}
                 className="w-full px-5 py-3 rounded-lg font-semibold transition-all hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                style={{ background: ORANGE, color: '#FFFFFF', boxShadow: '0 6px 16px rgba(232,137,43,0.35)' }}>
+                style={{ background: ORANGE, color: ON_ORANGE, boxShadow: '0 6px 16px rgba(232,137,43,0.35)' }}>
                 {t(isSubmitting ? 'modal.sending' : isPilot ? 'modal.sendPilot' : 'modal.sendDemo')}
               </button>
             </form>

@@ -43,8 +43,8 @@ export function AkepSecurity() {
         <div className="mt-8 text-center">
           <a
             href="mailto:hello@akepapp.com?subject=ScholarFlow%20security%20review"
-            className="sf-btn inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold text-white hover:opacity-95"
-            style={{ background: '#E8892B', boxShadow: '0 8px 22px rgba(232,137,43,0.3)' }}
+            className="sf-btn inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold hover:opacity-95"
+            style={{ background: '#E8892B', color: '#122C46', boxShadow: '0 8px 22px rgba(232,137,43,0.3)' }}
           >
             {t('security.contact')}
           </a>

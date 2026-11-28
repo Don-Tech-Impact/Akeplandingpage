@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { NAVY, NAVY_DEEP, ORANGE, FONT_HEAD } from './theme';
+import { NAVY, NAVY_DEEP, ORANGE, ON_ORANGE, FONT_HEAD } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
 
 export function SFTrialCTA({ onPilot }: { onPilot: () => void }) {
@@ -50,7 +50,7 @@ export function SFTrialCTA({ onPilot }: { onPilot: () => void }) {
         <button
           onClick={onPilot}
           className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-base transition-all hover:opacity-95"
-          style={{ background: ORANGE, color: '#FFFFFF', boxShadow: '0 10px 30px rgba(232,137,43,0.45)' }}
+          style={{ background: ORANGE, color: ON_ORANGE, boxShadow: '0 10px 30px rgba(232,137,43,0.45)' }}
         >
           {t('hero.pilot')} <ArrowRight size={18} />
         </button>

@@ -66,7 +66,7 @@ export function PrimaryButton({
       className={`sf-btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold hover:opacity-95 ${className}`}
       style={{
         background: ACCENT,
-        color: 'white',
+        color: '#122C46',
         boxShadow: '0 8px 22px rgba(232,137,43,0.3)',
       }}
     >

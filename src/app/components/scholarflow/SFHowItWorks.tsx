@@ -1,6 +1,6 @@
 import { Eyebrow, SectionHeading } from './SFUI';
 import { Reveal } from './Reveal';
-import { NAVY, ORANGE, TINT, MUTED } from './theme';
+import { NAVY, ORANGE, ON_ORANGE, TINT, MUTED } from './theme';
 import { useI18n } from '../../../i18n/I18nProvider';
 
 const steps = [
@@ -48,7 +48,7 @@ export function SFHowItWorks() {
               <div className="relative rounded-2xl p-6 h-full" style={{ background: '#FFFFFF' }}>
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center font-bold mb-4"
-                  style={{ background: ORANGE, color: '#FFFFFF' }}
+                  style={{ background: ORANGE, color: ON_ORANGE }}
                 >
                   {i + 1}
                 </div>
