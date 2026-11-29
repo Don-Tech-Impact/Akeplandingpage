@@ -80,6 +80,14 @@ test("request endpoints select French emails, preserve English defaults, and rej
       assert.match(notice.text, /Supervision/);
       messages.length = 0;
       assert.equal((await post(path, { ...request, country: "", goal: "" })).status, 200);
+      for (const bad of ["call me", "12", "+224 62<b>0", 224620000000]) {
+        messages.length = 0;
+        assert.equal((await post(path, { ...request, whatsapp: bad })).status, 400, `${path}: whatsapp ${bad}`);
+        assert.equal(messages.length, 0);
+      }
+      messages.length = 0;
+      assert.equal((await post(path, { ...request, whatsapp: "+224 620 00 00 00" })).status, 200);
+      assert.match(messages.find((message) => message.text).text, /WhatsApp ?: +\+224 620 00 00 00 \(https:\/\/wa\.me\/224620000000\)/);
     }
 
     messages.length = 0;

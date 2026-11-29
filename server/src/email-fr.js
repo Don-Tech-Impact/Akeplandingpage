@@ -23,8 +23,9 @@ export function frenchConfirmation({ name, kind }) {
   };
 }
 
-export function frenchNotification({ kind, name, email, institution, role, country, source, challenge, goal, subject, message, submittedAt }) {
+export function frenchNotification({ kind, name, email, institution, role, country, whatsapp, whatsappLink, source, challenge, goal, subject, message, submittedAt }) {
   const value = (text) => text || "—";
+  const phoneLine = whatsapp ? [`WhatsApp : ${whatsapp} (${whatsappLink})`] : [];
   const lines = kind === "demo"
     ? [
       "Nouvelle demande de démonstration",
@@ -34,6 +35,7 @@ export function frenchNotification({ kind, name, email, institution, role, count
       `Établissement : ${value(institution)}`,
       ...(role ? [`Fonction : ${role}`] : []),
       ...(country ? [`Pays : ${country}`] : []),
+      ...phoneLine,
       ...(goal ? [`Objectif : ${goal}`] : []),
       `Objet : ${value(subject)}`,
       `Message : ${value(message)}`,
@@ -46,6 +48,7 @@ export function frenchNotification({ kind, name, email, institution, role, count
       `Établissement : ${value(institution)}`,
       `Fonction : ${value(role)}`,
       `Pays : ${value(country)}`,
+      ...phoneLine,
       `Source : ${value(source)}`,
       `Besoin : ${value(challenge)}`,
       ...(goal ? [`Objectif : ${goal}`] : []),

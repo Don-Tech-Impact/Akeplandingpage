@@ -92,6 +92,16 @@ function validEmail(value) {
   return typeof value === "string" && EMAIL_RE.test(value.trim());
 }
 
+/** Optional WhatsApp number: digits with an optional leading +, spaces, dashes or brackets. */
+const PHONE_RE = /^\+?[0-9\s()-]{6,24}$/;
+function normalisePhone(value) {
+  if (value === undefined || value === null || value === "") return { ok: true, phone: "", link: "" };
+  if (typeof value !== "string" || !PHONE_RE.test(value.trim())) return { ok: false };
+  const digits = value.replace(/\D/g, "");
+  if (digits.length < 6 || digits.length > 15) return { ok: false };
+  return { ok: true, phone: value.trim().replace(/\s+/g, " "), link: `https://wa.me/${digits}` };
+}
+
 /** Strip any HTML tags / trim to prevent injection in plain-text admin emails */
 function sanitise(value, maxLen = 200) {
   if (typeof value !== "string") return "";
@@ -652,7 +662,7 @@ app.get("/health", (_req, res) => {
 
 app.post("/api/waitlist", waitlistLimiter, async (req, res) => {
   try {
-    const { name, email, institution, role, country, source, challenge, goal, formType, language = "en" } = req.body || {};
+    const { name, email, institution, role, country, whatsapp, source, challenge, goal, formType, language = "en" } = req.body || {};
 
     if (language !== "en" && language !== "fr") {
       res.status(400).json({ ok: false, error: "Unsupported language." });
@@ -668,6 +678,11 @@ app.post("/api/waitlist", waitlistLimiter, async (req, res) => {
     }
     if (formType === "institutional" && (!required(sanitise(name)) || !required(sanitise(institution)) || !required(sanitise(role)))) {
       res.status(400).json({ ok: false, error: "Name, institution and role are required." });
+      return;
+    }
+    const phone = normalisePhone(whatsapp);
+    if (!phone.ok) {
+      res.status(400).json({ ok: false, error: "Please enter a valid WhatsApp number." });
       return;
     }
 
@@ -688,6 +703,7 @@ app.post("/api/waitlist", waitlistLimiter, async (req, res) => {
       `Institution: ${safeInstitution || "-"}`,
       `Role:        ${safeRole        || "-"}`,
       `Country:     ${safeCountry     || "-"}`,
+      ...(phone.phone ? [`WhatsApp:    ${phone.phone} (${phone.link})`] : []),
       `Source:      ${safeSource      || "-"}`,
       `Challenge:   ${safeChallenge   || "-"}`,
       ...(safeGoal ? [`Goal:        ${safeGoal}`] : []),
@@ -698,7 +714,7 @@ app.post("/api/waitlist", waitlistLimiter, async (req, res) => {
     const notification = language === "fr"
       ? frenchNotification({
         kind: "pilot", name: safeName, email: email.trim(), institution: safeInstitution,
-        role: safeRole, country: safeCountry, source: safeSource,
+        role: safeRole, country: safeCountry, whatsapp: phone.phone, whatsappLink: phone.link, source: safeSource,
         challenge: safeChallenge, goal: safeGoal, submittedAt: new Date(),
       })
       : {
@@ -719,7 +735,7 @@ app.post("/api/waitlist", waitlistLimiter, async (req, res) => {
 
 app.post("/api/contact", contactLimiter, async (req, res) => {
   try {
-    const { name, email, institution, subject, message, role, country, goal, formType, language = "en" } = req.body || {};
+    const { name, email, institution, subject, message, role, country, whatsapp, goal, formType, language = "en" } = req.body || {};
 
     if (language !== "en" && language !== "fr") {
       res.status(400).json({ ok: false, error: "Unsupported language." });
@@ -735,6 +751,11 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
     }
     if (formType === "institutional" && (!required(sanitise(name)) || !required(sanitise(institution)) || !required(sanitise(role)))) {
       res.status(400).json({ ok: false, error: "Name, institution and role are required." });
+      return;
+    }
+    const phone = normalisePhone(whatsapp);
+    if (!phone.ok) {
+      res.status(400).json({ ok: false, error: "Please enter a valid WhatsApp number." });
       return;
     }
 
@@ -754,6 +775,7 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       `Institution: ${safeInstitution || "-"}`,
       ...(safeRole ? [`Role:        ${safeRole}`] : []),
       ...(safeCountry ? [`Country:     ${safeCountry}`] : []),
+      ...(phone.phone ? [`WhatsApp:    ${phone.phone} (${phone.link})`] : []),
       ...(safeGoal ? [`Goal:        ${safeGoal}`] : []),
       `Subject:     ${safeSubject     || "-"}`,
       `Message:     ${safeMessage     || "-"}`,
@@ -765,6 +787,7 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       ? frenchNotification({
         kind: "demo", name: safeName, email: email.trim(), institution: safeInstitution,
         subject: safeSubject, message: safeMessage, role: safeRole, country: safeCountry,
+        whatsapp: phone.phone, whatsappLink: phone.link,
         goal: safeGoal, submittedAt: new Date(),
       })
       : {

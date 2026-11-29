@@ -43,6 +43,7 @@ type WaitlistPayload = {
   institution?: string;
   role?: string;
   country?: string;
+  whatsapp?: string;
   source?: string;
   challenge?: string;
   goal?: string;
@@ -56,6 +57,7 @@ type ContactPayload = {
   institution?: string;
   role?: string;
   country?: string;
+  whatsapp?: string;
   goal?: string;
   subject?: string;
   message?: string;

@@ -12,7 +12,7 @@ For privacy questions or requests, contact [hello@akepapp.com](mailto:hello@akep
 
 ## What information do we collect?
 
-When you submit a demo or pilot enquiry, we may receive your name, work email address, university or institution, role, and the message you choose to provide. Pilot enquiry forms may also include information about your institution's evaluation needs.
+When you submit a demo or pilot enquiry, we may receive your name, work email address, university or institution, role, and, if you choose to provide them, your country, your goals, a WhatsApp number, and your message. We use a WhatsApp number only to follow up on your enquiry. Pilot enquiry forms may also include information about your institution's evaluation needs.
 
 Please do not include dissertation documents, student records, or other sensitive information in a website enquiry.
 

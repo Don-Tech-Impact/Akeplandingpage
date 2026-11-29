@@ -34,7 +34,7 @@ function countryNames(language: string) {
   return list.sort((x, y) => x.localeCompare(y, language));
 }
 
-type Field = 'name' | 'email' | 'org' | 'role';
+type Field = 'name' | 'email' | 'org' | 'role' | 'whatsapp';
 
 const goals: MessageKey[] = [
   'modal.goalResearch', 'modal.goalSupervision', 'modal.goalDepartment',
@@ -47,6 +47,7 @@ export function SFModal({ isOpen, onClose, mode }: SFModalProps) {
   const [org, setOrg] = useState('');
   const [role, setRole] = useState('');
   const [country, setCountry] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
   const [goal, setGoal] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -78,6 +79,11 @@ export function SFModal({ isOpen, onClose, mode }: SFModalProps) {
     email: !email.trim() ? 'modal.errRequired' : /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) ? undefined : 'modal.errEmail',
     org: org.trim() ? undefined : 'modal.errRequired',
     role: role ? undefined : 'modal.errRole',
+    whatsapp:
+      !whatsapp.trim() ||
+      (/^\+?[0-9\s()-]{6,24}$/.test(whatsapp.trim()) && whatsapp.replace(/\D/g, '').length >= 6 && whatsapp.replace(/\D/g, '').length <= 15)
+        ? undefined
+        : 'modal.errPhone',
   };
   const shown = (field: Field) => (touched[field] ? errors[field] : undefined);
   const blur = (field: Field) => () => setTouched((previous) => ({ ...previous, [field]: true }));
@@ -96,8 +102,8 @@ export function SFModal({ isOpen, onClose, mode }: SFModalProps) {
     e.preventDefault();
     const invalid = (Object.keys(errors) as Field[]).filter((field) => errors[field]);
     if (invalid.length) {
-      setTouched({ name: true, email: true, org: true, role: true });
-      const order: Field[] = ['name', 'email', 'role', 'org'];
+      setTouched({ name: true, email: true, org: true, role: true, whatsapp: true });
+      const order: Field[] = ['name', 'email', 'role', 'whatsapp', 'org'];
       const first = order.find((field) => errors[field]);
       dialogRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
       return;
@@ -105,7 +111,7 @@ export function SFModal({ isOpen, onClose, mode }: SFModalProps) {
     setIsSubmitting(true);
     const details = {
       name: name.trim(), email: email.trim(), institution: org.trim(),
-      role, country: country.trim(), goal, language, formType: 'institutional' as const,
+      role, country: country.trim(), whatsapp: whatsapp.trim() || undefined, goal, language, formType: 'institutional' as const,
     };
     try {
       if (isPilot) {
@@ -122,6 +128,7 @@ export function SFModal({ isOpen, onClose, mode }: SFModalProps) {
       setOrg('');
       setRole('');
       setCountry('');
+      setWhatsapp('');
       setGoal('');
       setMessage('');
       setTouched({});
@@ -196,6 +203,17 @@ export function SFModal({ isOpen, onClose, mode }: SFModalProps) {
                 </select>
               </label>
               <ErrorText field="role" />
+              <label className="block text-sm font-medium" style={{ color: NAVY }}>
+                {t('modal.whatsapp')}
+                <input type="tel" inputMode="tel" autoComplete="tel" maxLength={30} value={whatsapp}
+                  placeholder="+224 620 00 00 00"
+                  onChange={(e) => setWhatsapp(e.target.value)} className={inputClass} style={inputStyle}
+                  {...fieldProps('whatsapp')} data-field="whatsapp"
+                  aria-describedby={shown('whatsapp') ? 'sf-err-whatsapp' : 'sf-hint-whatsapp'} />
+              </label>
+              {shown('whatsapp') ? <ErrorText field="whatsapp" /> : (
+                <p id="sf-hint-whatsapp" className="text-xs" style={{ color: MUTED, marginTop: 4 }}>{t('modal.whatsappHint')}</p>
+              )}
 
               <p className={sectionTitle} style={{ color: '#B45309', letterSpacing: '0.12em' }}>{t('modal.sectionInstitution')}</p>
               <label className="block text-sm font-medium" style={{ color: NAVY }}>
