@@ -179,16 +179,6 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
                     </li>
                   ))}
                 </ul>
-                <div className="mt-2 border-t pt-2 xl:hidden" style={{ borderColor: '#E3EAF2' }}>
-                  <a
-                    href={SIGN_IN_URL}
-                    className="sf-focus flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-[#F2F6FA]"
-                    style={{ color: '#4B5563' }}
-                  >
-                    <LogIn size={16} aria-hidden="true" style={{ color: NAVY }} />
-                    {t('nav.signInDesc')}
-                  </a>
-                </div>
               </div>
             )}
           </div>
@@ -212,8 +202,10 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
           <LanguageSwitch />
           <a
             href={SIGN_IN_URL}
-            className="sf-focus hidden xl:inline rounded-md px-2 py-2 text-sm font-medium transition-colors whitespace-nowrap text-white/75 hover:text-white"
+            className="sf-focus inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/10"
+            style={{ borderColor: 'rgba(255,255,255,0.45)' }}
           >
+            <LogIn size={16} aria-hidden="true" />
             {t('nav.signIn')}
           </a>
           <button
@@ -227,6 +219,15 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
 
         <div className="flex lg:hidden items-center gap-2 sm:gap-3 shrink-0">
           <LanguageSwitch />
+          <a
+            href={SIGN_IN_URL}
+            aria-label={t('nav.signIn')}
+            className="sf-focus hidden min-[360px]:inline-flex h-9 w-9 md:h-auto md:w-auto items-center justify-center gap-1.5 rounded-lg border md:px-3 md:py-2 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/10"
+            style={{ borderColor: 'rgba(255,255,255,0.45)' }}
+          >
+            <LogIn size={16} aria-hidden="true" />
+            <span className="hidden md:inline">{t('nav.signIn')}</span>
+          </a>
           <button
             onClick={onDemo}
             className="hidden sm:block px-4 py-2 rounded-lg text-xs font-semibold"
@@ -271,10 +272,11 @@ export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () 
             </a>
           ))}
           <a
-            href="https://dash.akepapp.com"
-            className="py-2.5 text-sm font-medium"
-            style={{ color: 'rgba(255,255,255,0.7)' }}
+            href={SIGN_IN_URL}
+            className="sf-focus mt-2 inline-flex items-center justify-center gap-2 rounded-lg border py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            style={{ borderColor: 'rgba(255,255,255,0.45)' }}
           >
+            <LogIn size={16} aria-hidden="true" />
             {t('nav.signIn')}
           </a>
         </div>
