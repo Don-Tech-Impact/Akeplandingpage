@@ -45,14 +45,14 @@ export function AkepNav({ onCta }: { onCta: () => void }) {
         </div>
         <div className="hidden md:flex items-center gap-4">
           <a
-            href="https://dash.akepapp.com"
+            href="https://dash.staging.akepapp.com"
             className="text-sm transition-colors hover:text-white"
             style={{ color: 'rgba(255,255,255,0.55)' }}
           >
             Sign in
           </a>
           <a
-            href="https://dash.akepapp.com"
+            href="https://dash.staging.akepapp.com"
             className="px-5 py-2 rounded-lg text-sm font-semibold transition-all hover:opacity-90 hover:-translate-y-0.5 inline-block"
             style={{
               background: GOLD,
@@ -89,7 +89,7 @@ export function AkepNav({ onCta }: { onCta: () => void }) {
             </Link>
           ))}
           <a
-            href="https://dash.akepapp.com"
+            href="https://dash.staging.akepapp.com"
             className="mt-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-center"
             style={{ background: GOLD, color: '#0D1B3E' }}
             onClick={() => setOpen(false)}

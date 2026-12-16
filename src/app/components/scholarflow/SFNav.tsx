@@ -32,7 +32,7 @@ const PRIMARY: { label: MessageKey; page: string; id?: string }[] = [
   { label: 'nav.about', page: '/about', id: 'about' },
 ];
 
-const SIGN_IN_URL = 'https://dash.akepapp.com';
+const SIGN_IN_URL = 'https://dash.staging.akepapp.com';
 
 export function SFNav({ isHome = true, onDemo }: { isHome?: boolean; onDemo: () => void }) {
   const [scrolled, setScrolled] = useState(!isHome);
